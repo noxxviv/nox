@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOX — A Nocturnal Sanctuary for Thought</title>
+<meta name="description" content="NOX is a quiet bilingual sanctuary for philosophy: essays, quotations and reflections on existence, silence, time and consciousness.">
+<meta name="keywords" content="philosophy, existentialism, consciousness, essays, quotes, Arabic philosophy, فلسفة, وجودية">
+<meta name="theme-color" content="#050505">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NOX — A Nocturnal Sanctuary for Thought">
+<meta property="og:description" content="Essays, quotations and reflections for those who think after dark.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23E4E4E7'/%3E%3Ccircle cx='19' cy='14' r='9' fill='%23050505'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"NOX","description":"A bilingual sanctuary for philosophical essays, quotations and reflections.","inLanguage":["en","ar"]}
+</script>
+
+<script>
+  /* Apply the saved language before first paint to avoid a direction flash */
+  (function () {
+    var lang = 'en';
+    try { if (localStorage.getItem('nox-lang') === 'ar') lang = 'ar'; } catch (e) {}
+    var d = document.documentElement;
+    d.lang = lang;
+    d.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    d.classList.add('js');
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<style>
+/* ============ 1. Tokens ============ */
+:root{
+  --void:#050505; --coal:#0D0D0F; --slate:#121216;
+  --silver:#A1A1AA; --bone:#E4E4E7; --ash:#7C7C86;
+  --violet:#6D28D9; --violet-deep:#4C1D95;
+  --line:rgba(255,255,255,.08);
+  --display:'Cormorant Garamond','Amiri',Georgia,serif;
+  --body:'Inter','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+html[lang="ar"]{
+  --display:'Amiri','Cormorant Garamond',serif;
+  --body:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;
+}
+/* Arabic script must never be letter-spaced or synthetically slanted */
+html[lang="ar"] body *:not(.latin):not(.latin *){letter-spacing:0!important;font-style:normal!important}
+
+/* ============ 2. Base ============ */
+html{scroll-behavior:smooth;background:var(--void)}
+body{color:var(--silver);font-family:var(--body);font-weight:300;line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html[lang="ar"] body{line-height:2}
+::selection{background:rgba(109,40,217,.45);color:#fff}
+:focus-visible{outline:1px solid #a78bfa;outline-offset:4px}
+.latin{font-family:'Cinzel',serif}
+.display{font-family:var(--display);color:var(--bone);font-weight:300;line-height:1.15;text-wrap:balance}
+html[lang="ar"] .display{font-weight:400;line-height:1.55}
+.label{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ash)}
+html[lang="ar"] .label{font-size:.9rem}
+.hair-t{border-top:1px solid var(--line)}
+.hair-b{border-bottom:1px solid var(--line)}
+.skip{position:fixed;top:-100px;inset-inline-start:1rem;z-index:100;background:var(--slate);color:var(--bone);padding:.6rem 1rem;border:1px solid var(--line)}
+.skip:focus{top:1rem}
+
+/* ============ 3. Atmosphere ============ */
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 90% 75% at 50% 42%,transparent 40%,rgba(0,0,0,.72) 100%)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.075;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,footer{position:relative;z-index:2}
+
+/* ============ 4. Loader & veil ============ */
+#loader{position:fixed;inset:0;z-index:90;background:var(--void);display:grid;place-content:center;justify-items:center;gap:1.5rem;transition:opacity 1s var(--ease),visibility 1s}
+#loader span{font-family:'Cinzel',serif;color:var(--bone);font-size:2rem;letter-spacing:.6em;padding-left:.6em;animation:markIn 1.5s var(--ease) both}
+#loader i{display:block;width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--silver),transparent);animation:lineIn 1.6s var(--ease) both}
+#loader.done{opacity:0;visibility:hidden}
+@keyframes markIn{from{opacity:0;filter:blur(10px)}to{opacity:1;filter:blur(0)}}
+@keyframes lineIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#veil{position:fixed;inset:0;z-index:55;background:var(--void);opacity:0;pointer-events:none;transition:opacity .4s ease}
+#veil.on{opacity:1;pointer-events:auto}
+
+/* ============ 5. Header ============ */
+#header{position:fixed;inset-inline:0;top:0;z-index:40;transition:background .5s,border-color .5s;border-bottom:1px solid transparent}
+#header.solid{background:rgba(5,5,5,.86);backdrop-filter:blur(10px);border-color:var(--line)}
+.nav-link{position:relative;font-size:.78rem;color:var(--silver);padding:.5rem 0;transition:color .4s}
+html[lang="ar"] .nav-link{font-size:.92rem}
+.nav-link:hover,.nav-link[aria-current="true"]{color:#fff}
+.nav-link::after{content:"";position:absolute;left:50%;bottom:-2px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--violet);box-shadow:0 0 10px 2px rgba(109,40,217,.6);opacity:0;transition:opacity .5s}
+.nav-link[aria-current="true"]::after{opacity:1}
+.btn-quiet{border:1px solid var(--line);padding:.4rem .95rem;font-size:.8rem;color:var(--bone);cursor:pointer;transition:border-color .4s,background .4s}
+.btn-quiet:hover{border-color:rgba(255,255,255,.22);background:rgba(76,29,149,.14)}
+#menu{position:fixed;inset:0;z-index:39;background:rgba(5,5,5,.98);display:flex;flex-direction:column;justify-content:center;padding:5rem 2rem 2rem;gap:.6rem;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;overflow-y:auto}
+#menu.open{opacity:1;visibility:visible}
+#menu a{font-family:var(--display);font-size:2rem;color:var(--bone)}
+#menu a[aria-current="true"]{color:#c4b5fd}
+
+/* ============ 6. Hero & eclipse ============ */
+#home{min-height:100vh;min-height:100svh}
+.wordmark{font-family:'Cinzel',serif;color:var(--bone);font-weight:400;font-size:clamp(5rem,21vw,17rem);line-height:1;display:flex;align-items:center;justify-content:center;gap:.08em;user-select:none}
+.eclipse{position:relative;display:inline-block;width:.82em;height:.82em;border-radius:50%}
+.eclipse::before{content:"";position:absolute;inset:-55%;border-radius:50%;background:radial-gradient(circle,rgba(109,40,217,.34) 22%,rgba(76,29,149,.12) 42%,transparent 68%);animation:breathe 9s ease-in-out infinite}
+.eclipse .sun{position:absolute;inset:0;border-radius:50%;background:var(--bone);box-shadow:0 0 30px rgba(196,181,253,.25)}
+.eclipse .moon{position:absolute;inset:.012em;border-radius:50%;background:var(--void);transform:translate(var(--mx,.022em),var(--my,-.014em));transition:transform 1.4s var(--ease)}
+@keyframes breathe{50%{opacity:.6;transform:scale(1.06)}}
+.hero-in{opacity:0;transform:translateY(18px);transition:opacity 1.6s var(--ease),transform 1.6s var(--ease)}
+.ready .hero-in{opacity:1;transform:none}
+html:not(.js) .hero-in{opacity:1;transform:none}
+.scroll-cue{width:1px;height:56px;background:linear-gradient(var(--silver),transparent);animation:cue 3.5s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%,100%{transform:scaleY(.4);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+
+/* ============ 7. Reveals ============ */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ============ 8. Philosophy ============ */
+.theme{position:relative;border-top:1px solid var(--line);padding-top:1.6rem}
+.theme::before{content:"";position:absolute;top:-1px;inset-inline-start:0;height:1px;width:0;background:var(--violet);transition:width 1s var(--ease)}
+.theme:hover::before{width:40%}
+.numeral{font-family:'Cinzel',serif;color:var(--ash);font-size:.8rem}
+
+/* ============ 9. Writings ============ */
+.chip{font-size:.8rem;padding:.35rem 0;color:var(--ash);border-bottom:1px solid transparent;cursor:pointer;transition:color .3s,border-color .3s}
+.chip:hover{color:var(--bone)}
+.chip[aria-pressed="true"]{color:#fff;border-color:var(--violet)}
+.field{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.14);color:var(--bone);padding:.7rem 0;font:inherit;border-radius:0;transition:border-color .4s}
+.field::placeholder{color:#63636d}
+.field:focus{outline:none;border-color:#8b5cf6}
+.field[aria-invalid="true"]{border-color:#b45368}
+.essay-row{display:block;width:100%;text-align:start;cursor:pointer;border-top:1px solid var(--line);padding:2.4rem 0;transition:background .6s}
+.essay-row:hover,.essay-row:focus-visible{background:linear-gradient(90deg,transparent,rgba(76,29,149,.09),transparent)}
+.essay-title{transition:color .4s}
+.essay-row:hover .essay-title{color:#fff}
+.arrow{display:inline-block;transition:transform .6s var(--ease)}
+html[dir="rtl"] .arrow{transform:scaleX(-1)}
+.essay-row:hover .arrow{transform:translateX(10px)}
+html[dir="rtl"] .essay-row:hover .arrow{transform:translateX(-10px) scaleX(-1)}
+
+/* ============ 10. Reader ============ */
+#reader{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--coal);color:var(--silver);overflow:hidden}
+#reader[open]{animation:fadeUp .7s var(--ease)}
+#reader::backdrop{background:var(--void)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#progress{position:absolute;top:0;left:0;right:0;height:2px;background:var(--violet);transform:scaleX(0);transform-origin:left;z-index:3}
+html[dir="rtl"] #progress{transform-origin:right}
+#reader-scroll{height:100%;overflow-y:auto;overscroll-behavior:contain;outline:none}
+.prose-nox p{font-family:var(--display);font-size:1.38rem;line-height:1.85;color:#cfcfd4;margin-bottom:1.6em}
+html[lang="ar"] .prose-nox p{font-size:1.4rem;line-height:2.25}
+html[lang="en"] .prose-nox p:first-child::first-letter{float:left;font-size:4.4rem;line-height:.9;padding:.08em .12em 0 0;color:var(--bone)}
+
+/* ============ 11. Quotes & journal ============ */
+.quote blockquote{transition:color .8s}
+.quote:hover blockquote{color:#fff}
+.quote .rule{width:32px;height:1px;background:var(--line);transition:width .9s var(--ease),background .9s}
+.quote:hover .rule,.quote:focus-within .rule{width:96px;background:var(--violet)}
+.copy{opacity:0;transition:opacity .4s,color .3s;cursor:pointer}
+.quote:hover .copy,.copy:focus-visible{opacity:1}
+@media (hover:none){.copy{opacity:1}}
+.entry{position:relative;padding-inline-start:2rem;border-inline-start:1px solid var(--line);padding-bottom:3.5rem}
+.entry::before{content:"";position:absolute;inset-inline-start:-4px;top:.6rem;width:7px;height:7px;border-radius:50%;background:var(--void);border:1px solid var(--silver);transition:background .5s,border-color .5s,box-shadow .5s}
+.entry:hover::before{background:var(--violet);border-color:var(--violet);box-shadow:0 0 14px 2px rgba(109,40,217,.5)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+<noscript><style>#loader{display:none}.js .reveal,.hero-in{opacity:1;transform:none}</style></noscript>
+</head>
+
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<div id="loader" aria-hidden="true"><span>NOX</span><i></i></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="veil" aria-hidden="true"></div>
+
+<!-- ================= Header ================= -->
+<header id="header">
+  <div class="mx-auto max-w-7xl flex items-center justify-between px-6 md:px-10 h-20">
+    <a href="#home" class="latin text-lg tracking-[.45em]" style="color:var(--bone)" aria-label="NOX">NOX</a>
+    <nav class="hidden lg:flex items-center gap-8" aria-label="Primary" data-i18n-aria="navLabel">
+      <a class="nav-link" href="#philosophy" data-i18n="nav.philosophy">Philosophy</a>
+      <a class="nav-link" href="#writings" data-i18n="nav.writings">Writings</a>
+      <a class="nav-link" href="#quotes" data-i18n="nav.quotes">Quotes</a>
+      <a class="nav-link" href="#reflections" data-i18n="nav.reflections">Reflections</a>
+      <a class="nav-link" href="#about" data-i18n="nav.about">About</a>
+      <a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <button id="lang-btn" class="btn-quiet" type="button" aria-label="التبديل إلى العربية">العربية</button>
+      <button id="menu-btn" class="btn-quiet lg:!hidden" type="button" aria-expanded="false" aria-controls="menu" data-i18n="menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<nav id="menu" aria-label="Mobile" class="lg:!hidden">
+  <a href="#home" data-i18n="nav.home">Home</a>
+  <a href="#philosophy" data-i18n="nav.philosophy">Philosophy</a>
+  <a href="#writings" data-i18n="nav.writings">Writings</a>
+  <a href="#quotes" data-i18n="nav.quotes">Quotes</a>
+  <a href="#reflections" data-i18n="nav.reflections">Reflections</a>
+  <a href="#about" data-i18n="nav.about">About</a>
+  <a href="#contact" data-i18n="nav.contact">Contact</a>
+</nav>
+
+<main id="main">
+  <!-- ================= Home ================= -->
+  <section id="home" class="flex flex-col justify-between px-6 md:px-10 pt-28 pb-8" aria-labelledby="hero-title">
+    <div class="mx-auto w-full max-w-7xl flex justify-between hero-in">
+      <p class="label" data-i18n="hero.kicker">A nocturnal sanctuary</p>
+      <p class="label hidden sm:block" data-i18n="hero.note">For those who think after dark</p>
+    </div>
+
+    <div class="my-12">
+      <h1 id="hero-title" class="wordmark latin hero-in" dir="ltr" aria-label="NOX" style="transition-delay:.15s">
+        <span aria-hidden="true">N</span>
+        <span class="eclipse" aria-hidden="true" id="eclipse"><span class="sun"></span><span class="moon"></span></span>
+        <span aria-hidden="true">X</span>
+      </h1>
+    </div>
+
+    <div class="mx-auto w-full max-w-7xl grid md:grid-cols-12 gap-8 items-end">
+      <p class="display text-3xl md:text-[2.6rem] md:col-span-7 hero-in" style="transition-delay:.5s" data-i18n="hero.statement">We did not choose to wake inside existence. We may only choose how honestly we look into its dark.</p>
+      <div class="md:col-span-4 md:col-start-9 hero-in" style="transition-delay:.8s">
+        <p class="text-sm mb-6" data-i18n="hero.sub">Essays, quotations and fragments on the questions that daylight is too busy to ask.</p>
+        <div class="flex items-center justify-between">
+          <a href="#writings" class="btn-quiet inline-flex gap-3 items-center"><span data-i18n="hero.cta">Begin reading</span><span class="arrow" aria-hidden="true">→</span></a>
+          <span class="scroll-cue" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Philosophy ================= -->
+  <section id="philosophy" class="px-6 md:px-10 py-28 md:py-44 hair-t" aria-labelledby="h-philosophy">
+    <div class="mx-auto max-w-7xl">
+      <div class="grid md:grid-cols-12 gap-8 mb-24 md:mb-36 reveal">
+        <p class="label md:col-span-3"><span class="latin">I</span> — <span data-i18n="nav.philosophy">Philosophy</span></p>
+        <div class="md:col-span-8">
+          <h2 id="h-philosophy" class="display text-4xl md:text-6xl" data-i18n="phil.title">Seven doors, none of which open onto an answer.</h2>
+          <p class="mt-8 max-w-xl" data-i18n="phil.intro">Philosophy is not a shelf of conclusions. It is the practice of remaining awake beside a question long after comfort has asked you to leave.</p>
+        </div>
+      </div>
+      <div id="themes" class="grid md:grid-cols-12 gap-x-8 gap-y-20 md:gap-y-28"></div>
+    </div>
+  </section>
+
+  <!-- ================= Writings ================= -->
+  <section id="writings" class="px-6 md:px-10 py-28 md:py-44 hair-t" style="background:rgba(13,13,15,.82)" aria-labelledby="h-writings">
+    <div class="mx-auto max-w-7xl grid md:grid-cols-12 gap-x-8 gap-y-12">
+      <div class="md:col-span-4">
+        <div class="md:sticky md:top-28 reveal">
+          <p class="label mb-6"><span class="latin">II</span> — <span data-i18n="nav.writings">Writings</span></p>
+          <h2 id="h-writings" class="display text-4xl md:text-5xl mb-10" data-i18n="write.title">The night library</h2>
+          <label for="search" class="sr-only" data-i18n="write.searchLabel">Search essays</label>
+          <input id="search" class="field" type="search" autocomplete="off" placeholder="Search the essays…" data-i18n-ph="write.search">
+          <div id="filters" class="flex flex-wrap gap-x-6 gap-y-2 mt-8" role="group" aria-label="Filter by theme" data-i18n-aria="write.filterLabel"></div>
+          <p id="count" class="label mt-8" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="md:col-span-7 md:col-start-6">
+        <ul id="essays"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Quotes ================= -->
+  <section id="quotes" class="px-6 md:px-10 py-28 md:py-44 hair-t" aria-labelledby="h-quotes">
+    <div class="mx-auto max-w-7xl">
+      <div class="text-center mb-28 reveal">
+        <p class="label mb-6"><span class="latin">III</span> — <span data-i18n="nav.quotes">Quotes</span></p>
+        <h2 id="h-quotes" class="display text-4xl md:text-5xl" data-i18n="quote.title">Sentences that keep watch</h2>
+      </div>
+      <div id="quote-list" class="flex flex-col gap-28 md:gap-40"></div>
+    </div>
+  </section>
+
+  <!-- ================= Reflections ================= -->
+  <section id="reflections" class="px-6 md:px-10 py-28 md:py-44 hair-t" style="background:rgba(13,13,15,.82)" aria-labelledby="h-reflect">
+    <div class="mx-auto max-w-7xl grid md:grid-cols-12 gap-8">
+      <div class="md:col-span-5 reveal">
+        <p class="label mb-6"><span class="latin">IV</span> — <span data-i18n="nav.reflections">Reflections</span></p>
+        <h2 id="h-reflect" class="display text-4xl md:text-5xl mb-6" data-i18n="ref.title">From the journal</h2>
+        <p class="max-w-sm" data-i18n="ref.intro">Unfinished thoughts, written at the hours when the mind stops performing for others.</p>
+      </div>
+      <ol id="journal" class="md:col-span-6 md:col-start-7 md:pt-24"></ol>
+    </div>
+  </section>
+
+  <!-- ================= About ================= -->
+  <section id="about" class="px-6 md:px-10 py-32 md:py-56 hair-t" aria-labelledby="h-about">
+    <div class="mx-auto max-w-7xl grid md:grid-cols-12 gap-x-8 gap-y-14">
+      <p class="label md:col-span-3 reveal"><span class="latin">V</span> — <span data-i18n="nav.about">About</span></p>
+      <div class="md:col-span-7 reveal">
+        <h2 id="h-about" class="display text-4xl md:text-6xl mb-12" data-i18n="about.title">Nox is the Latin night, and the goddess who was older than the gods.</h2>
+        <p class="mb-6 max-w-xl" data-i18n="about.p1">She is not the absence of light. She is what was there before anyone thought to light a lamp, and what remains when the lamp goes out. We borrowed her name for a place that does not hurry to explain.</p>
+        <p class="max-w-xl" data-i18n="about.p2">There are no feeds here, no applause, no verdict on how you ought to live. Only a few carefully made sentences, and enough silence around them for your own to arrive.</p>
+      </div>
+      <dl class="md:col-span-10 md:col-start-3 grid sm:grid-cols-3 gap-10 mt-12 hair-t pt-10 reveal">
+        <div><dt class="display text-2xl mb-2" data-i18n="about.k1">Slowness</dt><dd class="text-sm" data-i18n="about.v1">A thought deserves more than the time it takes to scroll past it.</dd></div>
+        <div class="sm:mt-12"><dt class="display text-2xl mb-2" data-i18n="about.k2">Doubt</dt><dd class="text-sm" data-i18n="about.v2">Certainty closes the door. We prefer it left slightly open.</dd></div>
+        <div class="sm:mt-24"><dt class="display text-2xl mb-2" data-i18n="about.k3">Two tongues</dt><dd class="text-sm" data-i18n="about.v3">Arabic and English are not copies here. Each is allowed to think in its own voice.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= Contact ================= -->
+  <section id="contact" class="px-6 md:px-10 py-28 md:py-44 hair-t" aria-labelledby="h-contact">
+    <div class="mx-auto max-w-7xl grid md:grid-cols-12 gap-x-8 gap-y-14">
+      <div class="md:col-span-5 reveal">
+        <p class="label mb-6"><span class="latin">VI</span> — <span data-i18n="nav.contact">Contact</span></p>
+        <h2 id="h-contact" class="display text-4xl md:text-5xl mb-6" data-i18n="con.title">Leave a letter at the door.</h2>
+        <p class="max-w-sm" data-i18n="con.intro">A disagreement, a question, a line that would not let you sleep. All are welcome.</p>
+      </div>
+      <form id="form" class="md:col-span-6 md:col-start-7 flex flex-col gap-8 reveal" novalidate>
+        <div>
+          <label for="f-name" class="label" data-i18n="con.name">Name</label>
+          <input id="f-name" name="name" class="field" autocomplete="name" required aria-describedby="e-name">
+          <p id="e-name" class="text-xs mt-1 min-h-5" style="color:#d68a9c" aria-live="polite"></p>
+        </div>
+        <div>
+          <label for="f-email" class="label" data-i18n="con.email">Email</label>
+          <input id="f-email" name="email" type="email" class="field" autocomplete="email" dir="ltr" required aria-describedby="e-email">
+          <p id="e-email" class="text-xs mt-1 min-h-5" style="color:#d68a9c" aria-live="polite"></p>
+        </div>
+        <div>
+          <label for="f-message" class="label" data-i18n="con.message">Your letter</label>
+          <textarea id="f-message" name="message" rows="5" class="field resize-y" required aria-describedby="e-message"></textarea>
+          <p id="e-message" class="text-xs mt-1 min-h-5" style="color:#d68a9c" aria-live="polite"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-6">
+          <button type="submit" class="btn-quiet !px-8 !py-3" data-i18n="con.send">Send the letter</button>
+          <p id="form-status" class="text-sm flex-1 min-w-48" style="color:var(--bone)" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="hair-t px-6 md:px-10 py-12">
+  <div class="mx-auto max-w-7xl flex flex-wrap gap-4 items-center justify-between">
+    <span class="latin tracking-[.45em]" style="color:var(--bone)">NOX</span>
+    <p class="text-xs" data-i18n="footer">The night does not answer. It listens.</p>
+    <a href="#home" class="nav-link" data-i18n="top">Return to the beginning</a>
+  </div>
+</footer>
+
+<!-- ================= Reading view ================= -->
+<dialog id="reader" aria-labelledby="r-title">
+  <div id="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i18n-aria="read.progress"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div id="reader-scroll" tabindex="-1">
+    <div class="sticky top-0 z-[2] flex items-center justify-between px-6 md:px-10 h-16 hair-b" style="background:rgba(13,13,15,.94)">
+      <span class="latin text-sm tracking-[.4em]" style="color:var(--bone)">NOX</span>
+      <button id="close" type="button" class="btn-quiet" data-i18n="read.close">Close</button>
+    </div>
+    <article class="mx-auto max-w-2xl px-6 pb-24">
+      <header class="pt-24 md:pt-36 pb-16 text-center">
+        <p id="r-meta" class="label mb-8"></p>
+        <h2 id="r-title" class="display text-4xl md:text-6xl mb-8"></h2>
+        <p id="r-excerpt" class="display !text-xl italic !text-[var(--silver)]"></p>
+        <div class="mx-auto mt-12 w-px h-16" style="background:linear-gradient(var(--silver),transparent)" aria-hidden="true"></div>
+      </header>
+      <div id="r-body" class="prose-nox"></div>
+      <p class="latin text-center my-16" aria-hidden="true">◦ ◦ ◦</p>
+      <nav class="hair-t pt-8" aria-label="Next essay">
+        <button id="r-next" type="button" class="w-full text-start cursor-pointer group">
+          <span class="label block mb-2" data-i18n="read.next">Continue into the night</span>
+          <span class="flex justify-between gap-4 items-center"><span id="r-next-title" class="display text-2xl"></span><span class="arrow" aria-hidden="true">→</span></span>
+        </button>
+      </nav>
+    </article>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+/* Set an endpoint (e.g. a form service URL accepting JSON POST) to deliver letters. */
+const CONFIG = { contactEndpoint: '' };
+
+/* ================= 1. Interface strings (English is also in the markup) ================= */
+const UI = {
+  en: {
+    'title':'NOX — A Nocturnal Sanctuary for Thought',
+    'desc':'NOX is a quiet bilingual sanctuary for philosophy: essays, quotations and reflections on existence, silence, time and consciousness.',
+    'skip':'Skip to content','navLabel':'Primary','menu':'Menu','menuClose':'Close',
+    'nav.home':'Home','nav.philosophy':'Philosophy','nav.writings':'Writings','nav.quotes':'Quotes','nav.reflections':'Reflections','nav.about':'About','nav.contact':'Contact',
+    'hero.kicker':'A nocturnal sanctuary','hero.note':'For those who think after dark',
+    'hero.statement':'We did not choose to wake inside existence. We may only choose how honestly we look into its dark.',
+    'hero.sub':'Essays, quotations and fragments on the questions that daylight is too busy to ask.','hero.cta':'Begin reading',
+    'phil.title':'Seven doors, none of which open onto an answer.',
+    'phil.intro':'Philosophy is not a shelf of conclusions. It is the practice of remaining awake beside a question long after comfort has asked you to leave.',
+    'write.title':'The night library','write.searchLabel':'Search essays','write.search':'Search the essays…','write.filterLabel':'Filter by theme',
+    'write.all':'All','write.min':'min read','write.read':'Read','write.empty':'Nothing answers to that word. Try another, or return to all essays.','write.clear':'Show all essays',
+    'quote.title':'Sentences that keep watch','quote.copy':'Copy','quote.copied':'Copied','quote.failed':'Copy unavailable',
+    'ref.title':'From the journal','ref.intro':'Unfinished thoughts, written at the hours when the mind stops performing for others.',
+    'about.title':'Nox is the Latin night, and the goddess who was older than the gods.',
+    'about.p1':'She is not the absence of light. She is what was there before anyone thought to light a lamp, and what remains when the lamp goes out. We borrowed her name for a place that does not hurry to explain.',
+    'about.p2':'There are no feeds here, no applause, no verdict on how you ought to live. Only a few carefully made sentences, and enough silence around them for your own to arrive.',
+    'about.k1':'Slowness','about.v1':'A thought deserves more than the time it takes to scroll past it.',
+    'about.k2':'Doubt','about.v2':'Certainty closes the door. We prefer it left slightly open.',
+    'about.k3':'Two tongues','about.v3':'Arabic and English are not copies here. Each is allowed to think in its own voice.',
+    'con.title':'Leave a letter at the door.','con.intro':'A disagreement, a question, a line that would not let you sleep. All are welcome.',
+    'con.name':'Name','con.email':'Email','con.message':'Your letter','con.send':'Send the letter',
+    'err.name':'Tell us what to call you.','err.email':'Enter an email address like name@example.com.','err.message':'Write at least ten characters.',
+    'con.sending':'Sending…','con.sent':'Your letter has been sent. Thank you.','con.fail':'The letter could not be sent. Your words are still here; please try again.',
+    'con.local':'Delivery is not connected yet, so nothing was sent. Your letter has been saved in this browser only.',
+    'footer':'The night does not answer. It listens.','top':'Return to the beginning',
+    'read.close':'Close','read.next':'Continue into the night','read.progress':'Reading progress'
+  },
+  ar: {
+    'title':'نوكس — ملاذٌ ليليٌّ للتفكير',
+    'desc':'نوكس ملاذٌ هادئ للفلسفة بلغتين: مقالاتٌ واقتباساتٌ وتأملاتٌ في الوجود والصمت والزمن والوعي.',
+    'skip':'انتقل إلى المحتوى','navLabel':'التنقل الرئيسي','menu':'القائمة','menuClose':'إغلاق',
+    'nav.home':'الرئيسية','nav.philosophy':'الفلسفة','nav.writings':'الكتابات','nav.quotes':'الاقتباسات','nav.reflections':'التأملات','nav.about':'عن نوكس','nav.contact':'التواصل',
+    'hero.kicker':'ملاذٌ ليليّ','hero.note':'لمن يفكّرون بعد حلول الظلام',
+    'hero.statement':'لم نختر أن نستيقظ في قلب الوجود، وليس لنا إلا أن نختار مقدار صدقنا ونحن نحدّق في عتمته.',
+    'hero.sub':'مقالاتٌ واقتباساتٌ وشذراتٌ في أسئلةٍ يشغل النهارَ ضجيجُه عن طرحها.','hero.cta':'ابدأ القراءة',
+    'phil.title':'سبعةُ أبواب، لا يُفضي أيٌّ منها إلى جواب.',
+    'phil.intro':'ليست الفلسفةُ رفًّا من النتائج، بل هي أن تظلّ ساهرًا إلى جوار السؤال، بعد أن تدعوك الطمأنينةُ طويلًا إلى الانصراف.',
+    'write.title':'مكتبة الليل','write.searchLabel':'ابحث في المقالات','write.search':'ابحث في المقالات…','write.filterLabel':'صنّف حسب الموضوع',
+    'write.all':'الكل','write.min':'دقيقة قراءة','write.read':'اقرأ','write.empty':'لا شيء يستجيب لهذه الكلمة. جرّب غيرها، أو عُد إلى جميع المقالات.','write.clear':'اعرض كل المقالات',
+    'quote.title':'عباراتٌ تسهر معك','quote.copy':'انسخ','quote.copied':'نُسخ','quote.failed':'تعذّر النسخ',
+    'ref.title':'من دفتر اليوميات','ref.intro':'خواطرُ لم تكتمل، كُتبت في الساعات التي يكفّ فيها العقل عن التمثيل أمام الآخرين.',
+    'about.title':'«نوكس» هي الليل في اللاتينية، وربّةٌ في الأساطير أقدمُ من الآلهة.',
+    'about.p1':'ليست غيابَ النور، بل هي ما كان قبل أن يخطر لأحدٍ أن يوقد مصباحًا، وما يبقى حين ينطفئ المصباح. استعرنا اسمها لمكانٍ لا يتعجّل الشرح.',
+    'about.p2':'لا سيلَ أخبارٍ هنا، ولا تصفيق، ولا حُكمَ على الطريقة التي ينبغي أن تحيا بها. ليس إلا جملٌ قليلة صيغت بعناية، وحولها من الصمت ما يكفي لتَرِدَ عليك جملُك أنت.',
+    'about.k1':'التمهّل','about.v1':'تستحقّ الفكرةُ أكثرَ من الوقت الذي يستغرقه المرورُ بها.',
+    'about.k2':'الشكّ','about.v2':'اليقينُ يوصد الباب، ونحن نؤثر أن يبقى مواربًا.',
+    'about.k3':'لسانان','about.v3':'العربية والإنجليزية هنا ليستا نسختين، فلكلٍّ منهما أن تفكّر بصوتها.',
+    'con.title':'اترك رسالةً عند الباب.','con.intro':'اعتراضٌ، أو سؤال، أو سطرٌ حرمك النوم. كلُّها موضعُ ترحيب.',
+    'con.name':'الاسم','con.email':'البريد الإلكتروني','con.message':'رسالتك','con.send':'أرسل الرسالة',
+    'err.name':'أخبرنا بمَ نناديك.','err.email':'أدخل بريدًا على صورة name@example.com.','err.message':'اكتب عشرة أحرفٍ على الأقل.',
+    'con.sending':'جارٍ الإرسال…','con.sent':'أُرسلت رسالتك. شكرًا لك.','con.fail':'تعذّر إرسال الرسالة. كلماتك ما زالت هنا، فحاول مرةً أخرى.',
+    'con.local':'خدمة الإيصال غير موصولةٍ بعد، فلم يُرسَل شيء. حُفظت رسالتك في هذا المتصفح فقط.',
+    'footer':'الليلُ لا يجيب، لكنه يُصغي.','top':'عُد إلى البداية',
+    'read.close':'إغلاق','read.next':'واصل المسير في الليل','read.progress':'تقدّم القراءة'
+  }
+};
+
+/* ================= 2. Content ================= */
+/* Each theme carries its own column placement to keep the layout asymmetric */
+const THEMES = [
+  { pos:'md:col-span-5', size:'text-4xl md:text-5xl',
+    en:['Existentialism','What will you make of a life no one designed?','Sartre held that existence precedes essence: we appear first and only afterwards define ourselves. There is no blueprint to consult and no alibi to hide behind. Each choice is a quiet vote for what a human being may be.'],
+    ar:['الوجودية','ما الذي ستصنعه بحياةٍ لم يصمّمها أحد؟','رأى سارتر أن الوجود يسبق الماهية: نظهر أولًا ثم نعرّف أنفسنا. لا مخطّطَ نرجع إليه، ولا ذريعةَ نحتمي بها. وكلُّ اختيارٍ تصويتٌ صامتٌ على ما يمكن أن يكونه الإنسان.'] },
+  { pos:'md:col-span-5 md:col-start-8 md:mt-40', size:'text-3xl md:text-4xl',
+    en:['Nihilism','If nothing is given, is everything lost?','Nietzsche saw the old certainties collapsing and called nihilism the most uncanny of guests. He did not ask us to bar the door. He asked us to survive the visit, and to become capable of creating values where inherited ones have gone cold.'],
+    ar:['العدمية','إن لم يُمنَح شيء، فهل ضاع كلُّ شيء؟','رأى نيتشه اليقينيّات القديمة تتهاوى، فسمّى العدمية أشدَّ الضيوف إيحاشًا. ولم يطلب منا أن نوصد الباب دونها، بل أن ننجو من زيارتها، وأن نقدر على خلق القيم حيث بردت القيم الموروثة.'] },
+  { pos:'md:col-span-6 md:col-start-2', size:'text-4xl md:text-6xl',
+    en:['Consciousness','Why is there someone here to notice?','A brain can be weighed and mapped, yet the map never shows the taste of bitterness or the ache of an evening. Between the firing neuron and the felt world lies a gap that our finest instruments have not crossed.'],
+    ar:['الوعي','لماذا يوجد هنا من يلاحظ أصلًا؟','يمكن أن يوزن الدماغ وأن تُرسم خرائطه، غير أن الخريطة لا تُظهر طعم المرارة ولا وحشة المساء. بين الخلية العصبية حين تنبض والعالم حين يُحَسّ هوّةٌ لم تعبرها أدقُّ أدواتنا.'] },
+  { pos:'md:col-span-4 md:col-start-9 md:-mt-12', size:'text-3xl md:text-4xl',
+    en:['Free will','Did you choose the one who chooses?','Your desires have histories you did not write. Still, you can pause between impulse and act. Perhaps freedom is not an escape from causes but this narrow interval, widened by attention.'],
+    ar:['حرية الإرادة','هل اخترتَ ذاك الذي يختار؟','لرغباتك تواريخُ لم تكتبها، ومع ذلك تستطيع أن تتوقّف بين الدافع والفعل. لعلّ الحرية ليست فرارًا من الأسباب، بل هي هذه الفسحة الضيقة التي يوسّعها الانتباه.'] },
+  { pos:'md:col-span-5 md:mt-8', size:'text-4xl md:text-5xl',
+    en:['Identity','What stays when everything changes?','The child in the photograph shares your name but not your cells, fears or convictions. The self may be less a stone than a river: recognisable by its course, never by any particular drop of water.'],
+    ar:['الهوية','ما الذي يبقى حين يتغيّر كلُّ شيء؟','الطفل في الصورة يشاركك الاسم، لا الخلايا ولا المخاوف ولا القناعات. ربما كانت الذات أشبه بالنهر منها بالحجر: تُعرَف بمجراها، لا بقطرةٍ بعينها من مائها.'] },
+  { pos:'md:col-span-5 md:col-start-7 md:mt-32', size:'text-3xl md:text-4xl',
+    en:['Solitude','Can you keep yourself company?','Loneliness is the pain of others being absent; solitude is the discovery that you are present. In it the borrowed opinions fall quiet, and a slower voice, suspiciously like your own, begins to speak.'],
+    ar:['العزلة','أتستطيع أن تؤنس نفسك بنفسك؟','الوَحدة ألمُ غياب الآخرين، أما العزلة فاكتشافُ أنك حاضر. فيها تسكت الآراء المستعارة، ويشرع في الكلام صوتٌ أبطأ، يشبه صوتك على نحوٍ مريب.'] },
+  { pos:'md:col-span-8 md:col-start-3 md:mt-12 text-center', size:'text-5xl md:text-7xl',
+    en:['Meaning','Is it found, or is it made?','Camus imagined Sisyphus happy, not because the stone would ever rest, but because the climb was his. Meaning may not wait at the summit. It may gather, unannounced, in the manner of our climbing.'],
+    ar:['المعنى','أيُعثَر عليه أم يُصنَع؟','تخيّل كامو سيزيفَ سعيدًا، لا لأن الصخرة ستستقرّ يومًا، بل لأن الصعود صعودُه هو. قد لا يكون المعنى منتظرًا عند القمة، بل يتجمّع، دون إعلان، في الطريقة التي نصعد بها.'] }
+];
+
+const CATEGORIES = {
+  existentialism:{en:'Existentialism',ar:'الوجودية'},
+  silence:{en:'Silence',ar:'الصمت'},
+  time:{en:'Time',ar:'الزمن'},
+  consciousness:{en:'Consciousness',ar:'الوعي'}
+};
+
+const ESSAYS = [
+  { id:'unwritten', cat:'existentialism',
+    en:{ title:'The Unwritten Page', excerpt:'On being condemned to author a life without a draft.', body:[
+      'No one is born with instructions. We arrive in the middle of a sentence already being spoken by parents, nations and dead philosophers, and for years we mistake their grammar for our own. Then one ordinary afternoon the sentence stops. The career, the creed, the expected face suddenly look like costumes on a chair.',
+      'This is the moment existentialism calls anguish. It is not despair. It is the vertigo of discovering that the page ahead is blank and the pen is already in your hand. To refuse to write is also to write, for hesitation leaves its mark as surely as courage does.',
+      'Yet the blankness is not cruelty. A finished book could only be read; an unfinished one can be answered. We owe no one a masterpiece. We owe ourselves a line we can recognise, written slowly, crossed out when false, and begun again tomorrow with the same trembling, honest hand.']},
+    ar:{ title:'الصفحة التي لم تُكتب', excerpt:'في أن يُحكم علينا بتأليف حياةٍ بلا مسوّدة.', body:[
+      'لا يولد أحدٌ ومعه دليلُ استعمال. نأتي في منتصف جملةٍ ينطقها قبلنا الآباءُ والأوطانُ والفلاسفةُ الراحلون، فنحسب نحوَهم نحوَنا أعوامًا طويلة. ثم تنقطع الجملة ذات عصرٍ عاديّ، فتبدو المهنةُ والعقيدةُ والوجهُ المنتظَر منّا أزياءً ملقاةً على كرسي.',
+      'تلك هي اللحظة التي تسمّيها الوجودية قلقًا. وليس هذا القلقُ يأسًا، بل دوارُ من يكتشف أن الصفحة القادمة بيضاء، وأن القلم في يده من قبلُ. ومن أبى أن يكتب فقد كتب أيضًا، فالتردّد يترك أثره كما تتركه الشجاعة.',
+      'على أن هذا البياض ليس قسوة. فالكتاب المكتمل لا يُملَك إلا أن يُقرأ، أما الناقص فيمكن أن يُجاب. لسنا مدينين لأحدٍ بتحفةٍ خالدة، وإنما ندين لأنفسنا بسطرٍ نعرفه إذا رأيناه، نكتبه على مهل، ونشطبه إن كذَب، ثم نستأنفه غدًا بيدٍ مرتجفةٍ صادقة. فحسبُنا من الكتابة أن تشبه صاحبَها.']}
+  },
+  { id:'silence', cat:'silence',
+    en:{ title:'The Grammar of Silence', excerpt:'What remains to be heard when we finally stop explaining.', body:[
+      'We treat silence as a gap to be filled, an awkwardness at the table, a fault in the signal. So we speak, and scroll, and leave voices murmuring in empty rooms. It is worth asking what we are so anxious not to hear.',
+      'Silence is not the absence of meaning. It is the margin that allows meaning to be read. Without the rest between notes there is no melody, only noise that insists. A friend who can sit beside your grief without repairing it says more than a library of consolations.',
+      'The mystics knew that some truths withdraw when named, like animals from a torch. Wittgenstein, a colder mystic, concluded that whereof one cannot speak, one must be silent. But this silence is not surrender. It is attention without an agenda.',
+      'Try it for one hour. At first you will hear your own complaints, loud and repetitive. Wait. Beneath them something quieter is breathing, and it has been waiting politely for years.']},
+    ar:{ title:'نحوُ الصمت', excerpt:'ما الذي يبقى مسموعًا حين نكفّ أخيرًا عن الشرح.', body:[
+      'نعامل الصمت معاملةَ الفراغ الذي يجب أن يُملأ، أو الحرج على المائدة، أو الخلل في الإرسال. فنتكلّم، ونقلّب الشاشات، ونترك الأصوات تتمتم في الغرف الخالية. وحريٌّ بنا أن نسأل: ما الذي نخشى سماعه إلى هذا الحدّ؟',
+      'ليس الصمت غيابَ المعنى، بل هو الهامش الذي يتيح للمعنى أن يُقرأ. فلولا السكتة بين النغمتين ما كان لحنٌ، بل ضجيجٌ يلحّ. والصديق الذي يقدر أن يجالس حزنك دون أن يحاول إصلاحه يقول لك أكثر مما تقوله خزانةٌ من كتب العزاء.',
+      'عرف المتصوّفة أن من الحقائق ما ينسحب إذا سُمّي، كما تنسحب الوحوش من وهج المشعل. وانتهى فتغنشتاين، وهو متصوّفٌ أشدُّ برودة، إلى أن ما لا يمكن الكلامُ عنه يجب السكوتُ دونه. غير أن هذا السكوت ليس استسلامًا، بل انتباهٌ بلا غرض.',
+      'جرّبه ساعةً واحدة. ستسمع أولًا شكاواك عاليةً مكرورة. انتظر. فتحتها شيءٌ أهدأ يتنفّس، وقد ظلّ ينتظرك بأدبٍ منذ سنين.']}
+  },
+  { id:'time', cat:'time',
+    en:{ title:'The River Without Banks', excerpt:'Time is not what the clock keeps, but what keeps us.', body:[
+      'Augustine confessed that he knew what time was until someone asked him. We are no wiser. We have split the second into billions, yet cannot say where the present begins or how long it stays.',
+      'The clock offers a comforting fiction: identical hours, laid out like tiles. Lived time obeys no such order. A minute in a hospital corridor outweighs a summer of routine. Childhood is vast because everything happened once; later years hurry because we have stopped looking.',
+      'Bergson called this inner flow duration, a melody in which each note still carries the last. The past is not behind us like a closed house. It leans into every glance, colouring what we think we see for the first time.',
+      'We cannot slow the river, and it has no banks on which to stand and watch. We can only be awake within it. Attention does not lengthen a life, but it keeps that life from passing unattended.']},
+    ar:{ title:'نهرٌ بلا ضفاف', excerpt:'ليس الزمن ما تحفظه الساعة، بل ما يحتوينا.', body:[
+      'أقرّ أوغسطينوس بأنه يعرف ما الزمن ما لم يسأله أحدٌ عنه، ولسنا أحكمَ منه. لقد قسمنا الثانية إلى مليارات الأجزاء، ثم عجزنا أن نقول أين يبدأ الحاضر وكم يمكث.',
+      'تقدّم لنا الساعةُ وهمًا مريحًا: ساعاتٍ متماثلة مرصوفةً كالبلاط. أما الزمن المَعيش فلا يخضع لهذا النظام. دقيقةٌ في رواق المستشفى أثقلُ من صيفٍ كاملٍ من الرتابة. وإنما اتّسعت الطفولة لأن كلَّ شيءٍ فيها حدث أولَ مرة، وأسرعت السنوات اللاحقة لأننا كففنا عن النظر.',
+      'سمّى برغسون هذا الجريانَ الباطني «الديمومة»، وهي لحنٌ تحمل فيه كلُّ نغمةٍ أثرَ سابقتها. فالماضي ليس وراءنا كبيتٍ أُغلق بابه، بل يطلّ من كل نظرة، ويلوّن ما نظنّ أننا نراه للمرة الأولى.',
+      'لا نملك أن نبطئ النهر، وليست له ضفافٌ نقف عليها لنتفرّج. ليس لنا إلا أن نكون يقظين في لُجّته. والانتباهُ لا يطيل العمر، لكنه يمنع العمرَ أن يمضي دون شاهد.']}
+  },
+  { id:'witness', cat:'consciousness',
+    en:{ title:'The Witness Behind the Eyes', excerpt:'A lamp that illuminates everything except its own flame.', body:[
+      'Something is reading these words. Not merely processing shapes, as a camera might, but undergoing them: the colour of the screen, the faint pressure of a chair, a worry waiting at the edge of the mind. That undergoing is the most familiar fact we possess and the least explained.',
+      'Science can trace the signal from retina to cortex with admirable patience. It finds chemistry and rhythm, but nowhere does it find the redness of red. Some say the mystery will dissolve with better instruments. Others suspect we are asking the eye to see itself without a mirror.',
+      'Ibn Sina imagined a man suspended in the void, touching nothing, seeing nothing, not even his own limbs. Would he know that he existed? The philosopher answered that he would.',
+      'Perhaps this is where every inquiry must begin: not with the world we observe, but with the strange hospitality that lets a world appear at all.']},
+    ar:{ title:'الشاهدُ خلف العينين', excerpt:'مصباحٌ ينير كلَّ شيءٍ إلا لهبَه.', body:[
+      'ثمّة من يقرأ هذه الكلمات الآن. لا يعالج أشكالها فحسب كما تفعل آلة التصوير، بل يكابدها: لونَ الشاشة، وضغطَ الكرسيّ الخفيف، وهمًّا يتربّص عند حافة الذهن. وهذه المكابدة أقربُ الحقائق إلينا وأعصاها على التفسير.',
+      'يستطيع العلم أن يقتفي الإشارة من الشبكية إلى قشرة الدماغ بصبرٍ يستحقّ الإعجاب، فيجد كيمياءَ وإيقاعًا، لكنه لا يجد في أيّ موضعٍ حُمرةَ الأحمر. يقول قومٌ إن اللغز سيذوب متى دقّت الأدوات، ويرتاب آخرون في أننا نطالب العين بأن ترى نفسها بغير مرآة.',
+      'تخيّل ابنُ سينا إنسانًا معلّقًا في الفضاء، لا يلمس شيئًا ولا يبصر شيئًا، ولا حتى أعضاءه. أتراه يعلم أنه موجود؟ وأجاب الشيخ الرئيس بأنه يعلم.',
+      'ولعلّ من هنا ينبغي أن يبدأ كلُّ بحث: لا من العالم الذي نرصده، بل من تلك الضيافة العجيبة التي تتيح لعالمٍ أن يظهر أصلًا.']}
+  }
+];
+
+const QUOTES = [
+  {en:'The night does not hide the world. It hides only the things that were pretending to be the world.', ar:'لا يحجب الليلُ العالم، وإنما يحجب ما كان يتظاهر بأنه العالم.'},
+  {en:'A question you are able to live with is worth more than an answer you must defend.', ar:'سؤالٌ تقدر أن تعيش معه خيرٌ من جوابٍ تُضطرّ إلى الدفاع عنه.'},
+  {en:'You are not lost. You have merely walked past the last signpost that someone else planted.', ar:'لستَ تائهًا، بل تجاوزتَ آخرَ علامةٍ غرسها غيرُك.'},
+  {en:'Solitude is the only room in which your own voice does not need to be raised.', ar:'العزلةُ هي الغرفةُ الوحيدة التي لا يحتاج صوتُك فيها إلى أن يعلو.'},
+  {en:'We fear the void because it keeps no opinion of us.', ar:'نخشى الفراغَ لأنه لا يُضمر فينا رأيًا.'},
+  {en:'To be free is not to be without chains, but to hear them and still choose the direction of your step.', ar:'ليست الحريةُ أن تخلو من القيود، بل أن تسمع صليلها ثم تختار وِجهةَ خطوتك.'},
+  {en:'Every certainty is a candle; be careful not to mistake its small circle for the size of the room.', ar:'كلُّ يقينٍ شمعة، فاحذر أن تحسب دائرتَها الصغيرة مقدارَ سَعةِ الغرفة.'}
+];
+
+const REFLECTIONS = [
+  { time:'00:17', en:['On mirrors','The mirror returns my face with great accuracy and tells me nothing whatever about who is looking.'], ar:['في المرايا','تردّ المرآةُ إليّ وجهي بدقّةٍ بالغة، ولا تخبرني بشيءٍ البتّة عمّن ينظر.'] },
+  { time:'01:40', en:['On haste','We hurry as though meaning were a train. It is closer to a cat: it approaches when you have stopped calling.'], ar:['في العجلة','نهرع كأن المعنى قطارٌ يوشك أن يفوت. وهو أشبه بالهرّ: يدنو منك حين تكفّ عن مناداته.'] },
+  { time:'02:14', en:['On old selves','I no longer agree with the person I was, yet I am the only one left to defend him. Let me do it gently.'], ar:['في الذوات القديمة','لم أعد أوافق من كنتُه، لكني آخرُ من بقي ليدافع عنه. فليكن دفاعي عنه برفق.'] },
+  { time:'03:33', en:['On the small hours','At this hour every problem looks eternal. By morning most of them are merely Tuesday. The rare one that survives breakfast deserves a philosophy.'], ar:['في الهزيع الأخير','في هذه الساعة تبدو كلُّ مشكلةٍ أزلية، فإذا أصبحنا كان أكثرُها من شؤون يومٍ عابر. أما النادرةُ التي تنجو من الفطور فتستحقّ فلسفة.'] },
+  { time:'04:58', en:['Before dawn','The dark never asked to be defeated. The light arrives, and they simply take turns being true.'], ar:['قبيل الفجر','لم تطلب العتمةُ قطّ أن تُهزَم. يأتي النور، فيتناوبان على الصدق فحسب.'] }
+];
+
+/* ================= 3. State & helpers ================= */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch { return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); return true; } catch { return false; } }
+};
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const state = { lang: document.documentElement.lang === 'ar' ? 'ar' : 'en', filter:'all', query:'', essay:null, formMsg:null };
+const t = key => UI[state.lang][key] ?? UI.en[key] ?? key;
+const num = n => new Intl.NumberFormat(state.lang === 'ar' ? 'ar-EG' : 'en-US').format(n);
+const ROMAN = ['I','II','III','IV','V','VI','VII'];
+
+/* Search ignores case, Arabic diacritics and alef / ya / ta-marbuta variants */
+const normalize = s => s.toLowerCase()
+  .replace(/[\u064B-\u065F\u0670\u0640]/g,'')
+  .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+
+const readingMinutes = text => Math.max(1, Math.round(text.split(/\s+/).length / 160));
+
+/* ================= 4. Reveal on scroll ================= */
+const revealer = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); revealer.unobserve(e.target); }
+}), { threshold:.08 });
+const observeReveals = (root = document) => $$('.reveal:not(.in)', root).forEach(el => revealer.observe(el));
+
+/* ================= 5. Renderers ================= */
+function renderThemes(instant){
+  $('#themes').innerHTML = THEMES.map((th,i) => {
+    const [name, question, text] = th[state.lang];
+    return `<article class="theme reveal ${instant?'in':''} ${th.pos}">
+      <p class="numeral mb-5">${ROMAN[i]}</p>
+      <h3 class="display ${th.size} mb-4">${name}</h3>
+      <p class="display !text-xl italic mb-5 !text-[#c9c9cf]">${question}</p>
+      <p class="text-[.95rem] max-w-lg ${i===6?'mx-auto':''}">${text}</p>
+    </article>`;
+  }).join('');
+}
+
+function renderFilters(){
+  const keys = ['all', ...Object.keys(CATEGORIES)];
+  $('#filters').innerHTML = keys.map(k =>
+    `<button type="button" class="chip" data-cat="${k}" aria-pressed="${state.filter===k}">${k==='all'?t('write.all'):CATEGORIES[k][state.lang]}</button>`
+  ).join('');
+}
+
+function renderEssays(){
+  const q = normalize(state.query.trim());
+  const list = ESSAYS.filter(e => {
+    const c = e[state.lang];
+    return (state.filter === 'all' || e.cat === state.filter) &&
+      (!q || normalize([c.title, c.excerpt, CATEGORIES[e.cat][state.lang], ...c.body].join(' ')).includes(q));
+  });
+  $('#essays').innerHTML = list.length ? list.map(e => {
+    const c = e[state.lang];
+    return `<li><button type="button" class="essay-row" data-id="${e.id}" aria-haspopup="dialog">
+      <span class="label block mb-4">${CATEGORIES[e.cat][state.lang]} · ${num(readingMinutes(c.body.join(' ')))} ${t('write.min')}</span>
+      <span class="essay-title display block text-3xl md:text-4xl mb-3">${c.title}</span>
+      <span class="flex items-end justify-between gap-6"><span class="max-w-md text-[.95rem]">${c.excerpt}</span>
+      <span class="whitespace-nowrap text-sm" style="color:var(--bone)">${t('write.read')} <span class="arrow" aria-hidden="true">→</span></span></span>
+    </button></li>`;
+  }).join('') : `<li class="hair-t py-16"><p class="display text-2xl mb-6">${t('write.empty')}</p><button type="button" class="btn-quiet" id="clear">${t('write.clear')}</button></li>`;
+  $('#count').textContent = `${num(list.length)} / ${num(ESSAYS.length)}`;
+}
+
+function renderQuotes(instant){
+  const layouts = ['md:me-auto text-start','md:ms-auto text-start','mx-auto text-center'];
+  $('#quote-list').innerHTML = QUOTES.map((q,i) => {
+    const l = layouts[i % 3], big = i % 3 === 2;
+    return `<figure class="quote reveal ${instant?'in':''} ${l} ${big?'max-w-4xl':'max-w-2xl'}">
+      <blockquote class="display ${big?'text-4xl md:text-6xl':'text-3xl md:text-[2.6rem]'}">${state.lang==='ar'?'«':'“'}${q[state.lang]}${state.lang==='ar'?'»':'”'}</blockquote>
+      <figcaption class="mt-8 flex items-center gap-4 ${big?'justify-center':''}">
+        <span class="rule" aria-hidden="true"></span>
+        <span class="label latin">NOX · ${ROMAN[i]}</span>
+        <button type="button" class="copy label hover:!text-white" data-i="${i}">${t('quote.copy')}</button>
+      </figcaption>
+    </figure>`;
+  }).join('');
+}
+
+function renderJournal(instant){
+  $('#journal').innerHTML = REFLECTIONS.map(r => {
+    const [head, body] = r[state.lang];
+    return `<li class="entry reveal ${instant?'in':''}">
+      <p class="label mb-3"><time class="latin" dir="ltr">${r.time}</time> · ${head}</p>
+      <p class="display text-2xl md:text-[1.75rem] !leading-relaxed">${body}</p>
+    </li>`;
+  }).join('');
+}
+
+/* ================= 6. Localisation ================= */
+function applyLanguage(instant = false){
+  const root = document.documentElement, ar = state.lang === 'ar';
+  root.lang = state.lang;
+  root.dir = ar ? 'rtl' : 'ltr';
+  document.title = t('title');
+  $('meta[name="description"]').content = t('desc');
+  $$('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+  $$('[data-i18n-ph]').forEach(el => el.placeholder = t(el.dataset.i18nPh));
+  $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  const btn = $('#lang-btn');
+  btn.textContent = ar ? 'English' : 'العربية';
+  btn.lang = ar ? 'en' : 'ar';
+  btn.setAttribute('aria-label', ar ? 'Switch to English' : 'التبديل إلى العربية');
+  renderThemes(instant); renderFilters(); renderEssays(); renderQuotes(instant); renderJournal(instant);
+  $$('#form [aria-invalid="true"]').forEach(validate);
+  if (state.formMsg) $('#form-status').textContent = t(state.formMsg);
+  observeReveals();
+}
+
+$('#lang-btn').addEventListener('click', () => {
+  setMenu(false);
+  const veil = $('#veil');
+  veil.classList.add('on');
+  setTimeout(() => {
+    /* Keep the reader's place: remember position inside the current section */
+    const sec = $$('main section').filter(s => s.getBoundingClientRect().top <= 100).pop() || $('#home');
+    const ratio = -sec.getBoundingClientRect().top / sec.offsetHeight;
+    state.lang = state.lang === 'en' ? 'ar' : 'en';
+    store.set('nox-lang', state.lang);
+    applyLanguage(true);
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: sec.offsetTop + ratio * sec.offsetHeight, behavior:'instant' });
+      veil.classList.remove('on');
+    });
+  }, reduced ? 0 : 400);
+});
+
+/* ================= 7. Navigation ================= */
+const menu = $('#menu'), menuBtn = $('#menu-btn');
+function setMenu(open){
+  menu.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.textContent = t(open ? 'menuClose' : 'menu');
+  document.body.style.overflow = open ? 'hidden' : '';
+  $('#main').inert = open;
+  $('footer').inert = open;
+}
+menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+});
+matchMedia('(min-width: 64rem)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+const spy = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  $$('#header .nav-link, #menu a').forEach(a =>
+    a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin:'-45% 0px -54% 0px' });
+$$('main section').forEach(s => spy.observe(s));
+addEventListener('scroll', () => $('#header').classList.toggle('solid', scrollY > 30), { passive:true });
+
+/* ================= 8. Library & reading view ================= */
+const reader = $('#reader'), scroller = $('#reader-scroll'), bar = $('#progress');
+let opener = null;
+
+$('#filters').addEventListener('click', e => {
+  const b = e.target.closest('[data-cat]'); if (!b) return;
+  state.filter = b.dataset.cat;
+  $$('#filters .chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+  renderEssays();
+});
+$('#search').addEventListener('input', e => { state.query = e.target.value; renderEssays(); });
+$('#essays').addEventListener('click', e => {
+  if (e.target.closest('#clear')) {
+    state.filter = 'all'; state.query = ''; $('#search').value = '';
+    renderFilters(); renderEssays(); $('#search').focus(); return;
+  }
+  const row = e.target.closest('[data-id]');
+  if (row) { opener = row; openEssay(row.dataset.id); }
+});
+
+function openEssay(id){
+  const i = ESSAYS.findIndex(e => e.id === id); if (i < 0) return;
+  const e = ESSAYS[i], c = e[state.lang], next = ESSAYS[(i + 1) % ESSAYS.length];
+  state.essay = id;
+  $('#r-meta').textContent = `${CATEGORIES[e.cat][state.lang]} · ${num(readingMinutes(c.body.join(' ')))} ${t('write.min')}`;
+  $('#r-title').textContent = c.title;
+  $('#r-excerpt').textContent = c.excerpt;
+  $('#r-body').innerHTML = c.body.map(p => `<p>${p}</p>`).join('');
+  $('#r-next-title').textContent = next[state.lang].title;
+  $('#r-next').dataset.id = next.id;
+  if (!reader.open) { reader.showModal(); document.documentElement.style.overflow = 'hidden'; }
+  scroller.scrollTop = 0;
+  scroller.focus({ preventScroll:true });
+  updateProgress();
+}
+function updateProgress(){
+  const max = scroller.scrollHeight - scroller.clientHeight;
+  const p = max > 0 ? Math.min(1, scroller.scrollTop / max) : 1;
+  bar.style.transform = `scaleX(${p})`;
+  bar.setAttribute('aria-valuenow', Math.round(p * 100));
+}
+scroller.addEventListener('scroll', updateProgress, { passive:true });
+$('#close').addEventListener('click', () => reader.close());
+$('#r-next').addEventListener('click', e => openEssay(e.currentTarget.dataset.id));
+reader.addEventListener('close', () => {
+  document.documentElement.style.overflow = '';
+  state.essay = null;
+  if (opener?.isConnected) opener.focus({ preventScroll:true });
+});
+
+/* ================= 9. Quotes: copy ================= */
+$('#quote-list').addEventListener('click', async e => {
+  const b = e.target.closest('.copy'); if (!b) return;
+  let key = 'quote.copied';
+  try { await navigator.clipboard.writeText(`${QUOTES[b.dataset.i][state.lang]} — NOX`); }
+  catch { key = 'quote.failed'; }
+  b.textContent = t(key);
+  setTimeout(() => b.textContent = t('quote.copy'), 1800);
+});
+
+/* ================= 10. Contact form ================= */
+const form = $('#form'), fields = $$('.field', form);
+function validate(el){
+  const v = el.value.trim();
+  const ok = el.name === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) : el.name === 'message' ? v.length >= 10 : v.length > 0;
+  el.setAttribute('aria-invalid', !ok);
+  $('#e-' + el.name).textContent = ok ? '' : t('err.' + el.name);
+  return ok;
+}
+function status(key){ state.formMsg = key; $('#form-status').textContent = key ? t(key) : ''; }
+fields.forEach(el => el.addEventListener('input', () => {
+  status(null);
+  if (el.getAttribute('aria-invalid') === 'true') validate(el);
+}));
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const bad = fields.filter(el => !validate(el));
+  if (bad.length) { bad[0].focus(); return; }
+  const data = Object.fromEntries(new FormData(form));
+  if (!CONFIG.contactEndpoint) {
+    status(store.set('nox-letter', JSON.stringify(data)) ? 'con.local' : 'con.fail');
+    return;
+  }
+  const submit = $('[type="submit"]', form);
+  submit.disabled = true; status('con.sending');
+  try {
+    const res = await fetch(CONFIG.contactEndpoint, { method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(data) });
+    if (!res.ok) throw new Error(res.status);
+    form.reset(); status('con.sent');
+  } catch { status('con.fail'); }
+  finally { submit.disabled = false; }
+});
+
+/* ================= 11. Particle sky (Canvas) ================= */
+(function sky(){
+  const canvas = $('#sky'), ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  let w, h, particles = [], raf = 0, last = 0;
+  const mouse = { x:-9999, y:-9999, sx:-9999, sy:-9999 };
+
+  /* Pre-rendered sprites are far cheaper than per-frame shadows or gradients */
+  const sprite = (size, rgb, a) => {
+    const c = document.createElement('canvas'); c.width = c.height = size;
+    const g = c.getContext('2d'), r = size / 2, grad = g.createRadialGradient(r,r,0,r,r,r);
+    grad.addColorStop(0, `rgba(${rgb},${a})`); grad.addColorStop(1, `rgba(${rgb},0)`);
+    g.fillStyle = grad; g.fillRect(0,0,size,size); return c;
+  };
+  const dust = sprite(32, '228,228,231', 1);
+  const violet = sprite(256, '109,40,217', .2);
+
+  function resize(){
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const oldW = w, oldH = h;
+    w = innerWidth; h = innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const count = Math.min(140, Math.round(w * h / 11000));
+    particles.forEach(p => { p.x *= w / oldW; p.y *= h / oldH; });
+    while (particles.length < count) {
+      const z = Math.random() ** 1.6;              /* depth: 0 far, 1 near */
+      particles.push({ x:Math.random()*w, y:Math.random()*h, z, ox:0, oy:0,
+        vx:(Math.random()-.5)*.12, vy:-(.03 + z*.14), phase:Math.random()*6.28 });
+    }
+    particles.length = count;
+    if (reduced) draw(0, 0);
+  }
+
+  function draw(time, dt){
+    ctx.clearRect(0,0,w,h);
+    /* Faint violet lights, drifting very slowly */
+    const s = Math.max(w, h), drift = Math.sin(time / 9000);
+    ctx.drawImage(violet, w*.62 + drift*60 - s*.4, h*.35 - s*.4, s*.8, s*.8);
+    ctx.globalAlpha = .6;
+    ctx.drawImage(violet, w*.1 - drift*40 - s*.3, h*.85 - s*.3, s*.6, s*.6);
+
+    if (mouse.x > -999) {
+      mouse.sx += (mouse.x - mouse.sx) * .05 * dt;
+      mouse.sy += (mouse.y - mouse.sy) * .05 * dt;
+      ctx.globalAlpha = .5;
+      ctx.drawImage(violet, mouse.sx - 180, mouse.sy - 180, 360, 360);
+    }
+    for (const p of particles) {
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+      if (p.x < -10) p.x = w + 10; else if (p.x > w + 10) p.x = -10;
+      /* Soft repulsion from the cursor, eased back to rest */
+      let tx = 0, ty = 0;
+      const dx = p.x - mouse.sx, dy = p.y - mouse.sy, d = Math.hypot(dx, dy);
+      if (d < 170 && d > .1) { const f = (1 - d/170) ** 2 * (20 + p.z*50); tx = dx/d*f; ty = dy/d*f; }
+      p.ox += (tx - p.ox) * .04 * dt; p.oy += (ty - p.oy) * .04 * dt;
+      const size = 1.5 + p.z * 5;
+      ctx.globalAlpha = (.2 + p.z*.6) * (.75 + .25*Math.sin(time/1400 + p.phase));
+      ctx.drawImage(dust, p.x + p.ox - size/2, p.y + p.oy - size/2, size, size);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function loop(time){
+    const dt = Math.min(3, (time - (last || time)) / 16.667) || 1;
+    last = time;
+    draw(time, dt);
+    raf = requestAnimationFrame(loop);
+  }
+  const start = () => { if (!reduced && !raf) { last = 0; raf = requestAnimationFrame(loop); } };
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+
+  const moon = $('#eclipse .moon');
+  addEventListener('pointermove', e => {
+    if (reduced) return;
+    if (mouse.x < -999) { mouse.sx = e.clientX; mouse.sy = e.clientY; }
+    mouse.x = e.clientX; mouse.y = e.clientY;
+    if (scrollY < innerHeight) {   /* the eclipse turns gently toward the cursor */
+      moon.style.setProperty('--mx', ((e.clientX / innerWidth - .5) * .075).toFixed(4) + 'em');
+      moon.style.setProperty('--my', ((e.clientY / innerHeight - .5) * .06).toFixed(4) + 'em');
+    }
+  }, { passive:true });
+  const leave = () => { mouse.x = mouse.sx = mouse.y = mouse.sy = -9999; };
+  document.documentElement.addEventListener('pointerleave', leave);
+  addEventListener('pointerup', e => { if (e.pointerType === 'touch') leave(); });
+  addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  /* No need to animate behind the opaque reading view */
+  new MutationObserver(() => reader.open ? stop() : start()).observe(reader, { attributes:true, attributeFilter:['open'] });
+
+  resize(); start();
+})();
+addEventListener('resize', () => { if (reader.open) updateProgress(); });
+
+/* ================= 12. Boot ================= */
+applyLanguage();
+(function boot(){
+  const minimum = new Promise(r => setTimeout(r, reduced ? 0 : 1600));
+  const fonts = Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise(r => setTimeout(r, 3000))]);
+  Promise.all([minimum, fonts]).then(() => {
+    $('#loader').classList.add('done');
+    document.body.classList.add('ready');
+  });
+})();
+</script>
+</body>
+</html>
